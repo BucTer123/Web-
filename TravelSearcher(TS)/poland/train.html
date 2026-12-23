@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Pociagi</title>
+</head>
+<body>
+	<div class="main-wrapper">
+		<div class="choice_wojewodztwa-wrapper">
+			<div class="wlekopolska-wrapper">
+				<button id="wielkopolska" type=button></button>
+				<span for="wielkopolska">Wielkopolska</span>
+			</div>
+			<div class="dolnoslaskie-wrapper">
+				<button id="dolnoslaskie" type=button></button>
+				<span for="dolnoslaskie">Dolnoslaskie</span>
+			</div>
+			<div class="kujawsko_pomorskie-wrapper">
+				<button id="kujawsko_pomorskie" type=button ></button>
+				<span for="kujawsko_pomorskie">Kujawsko-Pomorskie</span>
+			</div>
+			<div class="lubulskie-wrapper">
+				<button id="lubulskie" type=button ></button>
+				<span for="lubulskie">Lubulskie</span>
+			</div>
+			<div class="lodzskie-wrapper">
+				<button id="lodzskie" type=button></button>
+				<span for="lodzskie">Lodzskie</span>
+			</div>
+			<div class="malopolskie-wrapper">
+				<button id="malopolskie" type=button></button>
+				<span for="malopolskie">Malopolskie</span>
+			</div>
+			<div class="mazowieckie-wrapper">
+				<button id="mazowieckie" type=button></button>
+				<span for="mazowieckie">Mazowieckie</span>
+			</div>
+			<div class="pomorskie-wrapper">
+				<button id="pomorskie" type=button></button>
+				<span for="pomorskie">Pomorskie</span>
+			</div>
+			<div class="slaskie-wrapper">
+				<button id="slaskie" type=button></button>
+				<span for="slaskie">Slaskie</span>
+			</div>
+			<div class="warminsko_mazurskie-wrapper">
+				<button id="warminsko_mazurskie" type=button></button>
+				<span for="warminsko_mazurskie">Warminsko-Mazurskie</span>
+			</div>
+			<div class="zachodniopomorskie-wrapper">
+				<button id="zachodniopomorskie" type=button></button>
+				<span for="zachodniopomorskie">Zachodnio-Pomorskie</span>
+			</div>
+			<div class="lubelskie-wrapper">
+				<button id="lubelskie" type=button></button>
+				<span for="lubelskie">Lubelskie</span>
+			</div>
+			<div class="opolskie-wrapper">
+				<button id="opolskie" type=button></button>
+				<span for="opolskie">Opolskie</span>
+			</div>
+			<div class="podkarpackie-wrapper">
+				<button id="podkarpackie" type=button></button>
+				<span for="podkarpackie">Podkarpackie</span>
+			</div>
+			<div class="podlaskie-wrapper">
+				<button id="podlaskie" type=button></button>
+				<span for="podlaskie">Podlaskie</span>
+			</div>
+			<div class="swietokrzyskie-wrapper">
+				<button id="swietokrzyskie" type=button></button>
+				<span for="swietokrzyskie">Swietokrzyskie</span>
+			</div>
+		</div>
+		<div class="cancel-wrapper">
+			<button id="gotooldf" type=button></button>
+			<span for="gotooldf">Go Back</span>
+		</div>
+	</div>
+</body>
+<script>
+	const wie = document.getElementById("wielkopolska");
+	const dol = document.getElementById("dolnoslaskie");
+	const kup = document.getElementById("kujawsko_pomorskie");
+	const lub = document.getElementById("lubulskie");
+	const lod = document.getElementById("lodzskie");
+	const mal = document.getElementById("malopolskie");
+	const maz = document.getElementById("mazowieckie");
+	const pom = document.getElementById("pomorskie");
+	const sla = document.getElementById("slaskie");
+	const wam = document.getElementById("warminsko_mazurskie");
+	const zap = document.getElementById("zachodniopomorskie");
+	const lue = document.getElementById("lubelskie");
+	const opo = document.getElementById("opolskie");
+	const pod = document.getElementById("podkarpackie");
+	const pol = document.getElementById("podlaskie");
+	const swi = document.getElementById("swietokrzyskie");
+	const cal = document.getElementById("gotooldf");
+</script>
+<style>
+.main-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.09),
+        rgba(255, 255, 255, 0.02)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(99, 102, 241, 0.1);
+}
+
+.choice_wojewodztwa-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.choice_wojewodztwa-wrapper > div {
+    position: relative;
+    min-height: 85px;
+    padding: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        rgba(79, 70, 229, 0.3),
+        rgba(8, 145, 178, 0.2)
+    );
+
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    border-radius: 16px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.choice_wojewodztwa-wrapper button {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.choice_wojewodztwa-wrapper span {
+    position: relative;
+    z-index: 2;
+
+    color: #e0e7ff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+
+    pointer-events: none;
+}
+
+.choice_wojewodztwa-wrapper > div:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(167, 139, 250, 0.7);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(99, 102, 241, 0.2);
+}
+
+.choice_wojewodztwa-wrapper > div:active {
+    transform: scale(0.97);
+}
+
+.choice_wojewodztwa-wrapper button:focus-visible {
+    outline: 3px solid #c4b5fd;
+    outline-offset: 4px;
+}
+
+
+.cancel-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        110deg,
+        #7c3aed,
+        #6366f1,
+        #06b6d4
+    );
+
+    border-radius: 14px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.cancel-wrapper button {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.cancel-wrapper span {
+    position: relative;
+    z-index: 2;
+
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+
+    pointer-events: none;
+}
+
+.cancel-wrapper:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(124, 58, 237, 0.35);
+}
+
+.cancel-wrapper:active {
+    transform: scale(0.98);
+}
+
+
+@media (max-width: 750px) {
+	.choice_wojewodztwa-wrapper {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 520px) {
+	.choice_wojewodztwa-wrapper {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 350px) {
+	.choice_wojewodztwa-wrapper {
+		grid-template-columns: 1fr;
+	1}
+}
+</style>
+</html>
